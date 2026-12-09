@@ -11,6 +11,9 @@ build/
 .mypy_cache/
 *.json
 !pyproject.toml
-.nsys-rep
+*.nsys-rep
 *.ncu-rep
 .DS_Store
+.env
+*.pem
+results/
