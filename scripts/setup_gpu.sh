@@ -3,6 +3,8 @@
 # Usage:  cd forge-bench && bash scripts/setup_gpu.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
+# Pip cache on the pod disk, not on a network volume (RunPod sets it to /workspace).
+export PIP_CACHE_DIR="$HOME/.cache/pip"
 
 echo "== 1. GPU and driver"
 nvidia-smi --query-gpu=index,name,memory.total,driver_version --format=csv
