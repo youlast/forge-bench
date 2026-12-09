@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "forge-bench"
+version = "0.2.0"
+description = "ForgeLLM — teaching-first GPU / CPU benchmarking CLI (Course 1: GPU Architecture & Performance Engineering)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "ForgeLLM" }]
+keywords = ["gpu", "cuda", "benchmark", "llm", "performance", "roofline", "nsight"]
+dependencies = [
+  "numpy>=1.24",
+  "rich>=13.0",
+  "typer>=0.12",
+]
+
+[project.optional-dependencies]
+gpu = ["torch>=2.1", "nvidia-ml-py>=12.0"]
+kernels = ["cupy-cuda12x>=13.0"]
+dev = ["torch>=2.1", "pytest>=7.0", "ruff>=0.4"]
+all = ["torch>=2.1", "nvidia-ml-py>=12.0", "cupy-cuda12x>=13.0", "pytest>=7.0", "ruff>=0.4"]
+
+[project.scripts]
+forge-bench = "forge_bench.cli:app"
+
+[project.entry-points."forge_bench.plugins"]
+# third-party packages can register plugins here, e.g.:
+# my_bench = "my_package.my_module"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["forge_bench*"]
+
+[tool.setuptools.package-data]
+"forge_bench.kernels" = ["*.cu"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]
+ignore = ["E501", "B008", "B023"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
